@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ucikibir.example.com/schemas/source_metadata.schema.json",
+  "title": "SourceMetadata",
+  "description": "Mirrors football_data's SourceMetadata entity — provenance tracking for a future real data-import pipeline.",
+  "type": "object",
+  "required": ["lastUpdated", "dataVersion", "verificationStatus"],
+  "properties": {
+    "lastUpdated": { "type": "string", "format": "date-time" },
+    "dataVersion": { "type": "string" },
+    "verificationStatus": { "type": "string", "enum": ["unverified", "reviewed", "verified"] },
+    "confidenceNote": { "type": "string", "nullable": true },
+    "externalMappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["providerName", "externalId"],
+        "properties": {
+          "providerName": { "type": "string" },
+          "externalId": { "type": "string" }
+        }
+      }
+    }
+  }
+}

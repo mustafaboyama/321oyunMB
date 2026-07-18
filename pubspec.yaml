@@ -1,0 +1,30 @@
+name: football_quiz_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.12.0
+
+workspace:
+  - apps/game_app
+  - apps/admin_app
+  - packages/shared_models
+  - packages/app_core
+  - packages/design_system
+  - packages/localization
+  - packages/auth_domain
+  - packages/onboarding_domain
+  - packages/profile_domain
+  - packages/football_data
+  - packages/game_engine
+  - packages/realtime_domain
+  - packages/social_domain
+  - packages/leaderboard_domain
+  - packages/achievement_domain
+  - packages/clan_domain
+  - packages/tournament_domain
+  - packages/notification_domain
+  - packages/moderation_domain
+  - packages/analytics_domain
+
+dev_dependencies:
+  melos: ^8.2.2

@@ -1,0 +1,117 @@
+openapi: 3.0.3
+info:
+  title: "3 2 1! Auth API (draft contract)"
+  version: 0.1.0
+  description: >
+    Draft shape for a future backend implementing auth_domain's AuthRepository
+    interface (packages/auth_domain/lib/src/domain/repositories/auth_repository.dart).
+    No backend has been selected yet — see docs/unresolved-decisions.md. This file
+    documents the intended request/response shape so a real implementation has a
+    starting contract to match against; it is not wired to anything today.
+paths:
+  /auth/register:
+    post:
+      summary: Register with email (spec §9/§10)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegistrationRequest"
+      responses:
+        "201":
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSession"
+        "409":
+          description: Username or email already taken
+  /auth/sign-in:
+    post:
+      summary: Sign in with email or username (spec §9)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identifier, password]
+              properties:
+                identifier:
+                  type: string
+                  description: Email address or username
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSession"
+        "401":
+          description: Invalid identifier or password
+  /auth/sign-out:
+    post:
+      summary: Sign out the current session
+      responses:
+        "204":
+          description: Signed out
+  /auth/sign-out-all:
+    post:
+      summary: Revoke every session for the current account (spec §9)
+      responses:
+        "204":
+          description: All sessions revoked
+  /auth/password-reset:
+    post:
+      summary: Request a password reset email
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+      responses:
+        "202":
+          description: >
+            Always accepted regardless of whether the email exists, to avoid
+            user enumeration.
+components:
+  schemas:
+    RegistrationRequest:
+      type: object
+      required:
+        - email
+        - password
+        - username
+        - displayName
+        - dateOfBirth
+        - countryCode
+        - acceptedTermsOfService
+        - acknowledgedPrivacyPolicy
+        - marketingConsent
+      properties:
+        email: { type: string }
+        password: { type: string }
+        username: { type: string, minLength: 3, maxLength: 20 }
+        displayName: { type: string }
+        dateOfBirth: { type: string, format: date }
+        countryCode: { type: string, minLength: 2, maxLength: 2 }
+        acceptedTermsOfService: { type: boolean }
+        acknowledgedPrivacyPolicy: { type: boolean }
+        marketingConsent: { type: string, enum: [allow, deny] }
+    AuthSession:
+      type: object
+      properties:
+        internalId: { type: string, description: "Never exposed in any client UI" }
+        playerId: { type: string, pattern: "^[0-9]{10}$" }
+        username: { type: string }
+        displayName: { type: string }
+        emailVerified: { type: boolean }
+        requiresProfileCompletion: { type: boolean }

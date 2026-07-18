@@ -1,0 +1,32 @@
+/// Every event name defined by the product analytics spec. Keeping this as
+/// a closed enum (rather than free-form strings) makes an unrecognized
+/// event name a compile error, not a silent typo in production data.
+enum AnalyticsEventName {
+  appOpen,
+  languageSelected,
+  guestModeStarted,
+  registrationStarted,
+  registrationCompleted,
+  signInCompleted,
+  emailVerificationReminderViewed,
+  tutorialStarted,
+  tutorialStepCompleted,
+  tutorialSkipped,
+  tutorialCompleted,
+  homeViewed,
+  gameCatalogViewed,
+  gameSelected,
+  gameStarted,
+  questionAnswered,
+  gameCompleted,
+  gameAbandoned,
+  profileViewed,
+  favoriteTeamSelected,
+  interestsSelected,
+  authGateViewed,
+  friendInviteStarted,
+  onlineRoomCreated,
+  onlineRoomJoined,
+  reportSubmitted,
+  notificationOpened,
+}

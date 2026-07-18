@@ -1,0 +1,43 @@
+# Flutter / Dart
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/build/
+**/ios/Flutter/.last_build_id
+**/ios/Pods/
+**/ios/.symlinks/
+**/android/.gradle/
+**/android/local.properties
+**/android/**/gradle-wrapper.jar
+**/web/**/flutter_service_worker.js
+**/coverage/
+**/*.g.dart
+**/*.freezed.dart
+
+# FVM
+
+# Melos
+**/pubspec_overrides.yaml
+
+# Env
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# FVM Version Cache
+.fvm/

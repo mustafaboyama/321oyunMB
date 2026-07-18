@@ -1,0 +1,21 @@
+name: clan_domain
+description: >
+  Scaffolded-only clan models plus a swappable ClanScoringStrategy
+  interface (spec §22) — clan score is not hardcoded as a simple sum of
+  member ELO. Pure Dart, no Flutter dependency, no backend.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.0
+
+resolution: workspace
+
+dependencies:
+  equatable: ^2.0.5
+  shared_models:
+    path: ../shared_models
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

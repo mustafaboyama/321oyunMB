@@ -1,0 +1,22 @@
+name: app_core
+description: >
+  Cross-cutting application infrastructure shared by every app in the
+  workspace: typed environment configuration, the analytics service
+  interface + dev adapters, the failure-to-message-key mapper, and a small
+  logger abstraction. Pure Dart, no Flutter dependency.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.0
+
+resolution: workspace
+
+dependencies:
+  equatable: ^2.0.5
+  shared_models:
+    path: ../shared_models
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

@@ -1,0 +1,30 @@
+[
+  { "playerId": "player-1", "teamId": "team-3", "startYear": 2014, "endYear": 2016, "isYouth": true },
+  { "playerId": "player-1", "teamId": "team-3", "startYear": 2016, "endYear": 2019 },
+  { "playerId": "player-1", "teamId": "team-1", "startYear": 2019, "endYear": 2022 },
+  { "playerId": "player-1", "teamId": "team-2", "startYear": 2022, "endYear": null },
+
+  { "playerId": "player-2", "teamId": "team-4", "startYear": 2015, "endYear": 2018 },
+  { "playerId": "player-2", "teamId": "team-5", "startYear": 2018, "endYear": 2021 },
+  { "playerId": "player-2", "teamId": "team-1", "startYear": 2021, "endYear": null },
+
+  { "playerId": "player-3", "teamId": "team-6", "startYear": 2013, "endYear": 2017 },
+  { "playerId": "player-3", "teamId": "team-2", "startYear": 2017, "endYear": 2020 },
+  { "playerId": "player-3", "teamId": "team-4", "startYear": 2020, "endYear": null },
+
+  { "playerId": "player-4", "teamId": "team-5", "startYear": 2012, "endYear": 2020 },
+  { "playerId": "player-4", "teamId": "team-3", "startYear": 2020, "endYear": null },
+
+  { "playerId": "player-5", "teamId": "team-1", "startYear": 2016, "endYear": 2019, "isLoan": true },
+  { "playerId": "player-5", "teamId": "team-6", "startYear": 2019, "endYear": 2023 },
+  { "playerId": "player-5", "teamId": "team-2", "startYear": 2023, "endYear": null },
+
+  { "playerId": "player-6", "teamId": "team-2", "startYear": 2014, "endYear": 2019 },
+  { "playerId": "player-6", "teamId": "team-5", "startYear": 2019, "endYear": null },
+
+  { "playerId": "player-7", "teamId": "team-3", "startYear": 2015, "endYear": 2021 },
+  { "playerId": "player-7", "teamId": "team-6", "startYear": 2021, "endYear": null },
+
+  { "playerId": "player-8", "teamId": "team-4", "startYear": 2018, "endYear": 2022 },
+  { "playerId": "player-8", "teamId": "team-1", "startYear": 2022, "endYear": null }
+]

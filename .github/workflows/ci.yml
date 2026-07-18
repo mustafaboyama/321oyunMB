@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+env:
+  FLUTTER_VERSION: "3.44.6"
+
+jobs:
+  analyze-and-test:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+
+      - name: flutter pub get (whole workspace)
+        run: flutter pub get
+
+      - name: dart format --set-exit-if-changed
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: flutter analyze (whole workspace)
+        run: flutter analyze
+
+      - name: flutter test (game_app)
+        run: flutter test
+        working-directory: apps/game_app
+
+      - name: flutter test (admin_app)
+        run: flutter test
+        working-directory: apps/admin_app
+
+      # `flutter test`/`dart test` only run the package rooted in the
+      # current directory — unlike `flutter analyze`/`pub get`, they don't
+      # span the whole workspace (see docs/testing.md) — so every package
+      # is tested individually, using flutter test for the two Flutter
+      # packages and dart test for the pure-Dart domain packages.
+      - name: flutter test (design_system)
+        run: flutter test
+        working-directory: packages/design_system
+
+      - name: flutter test (localization)
+        run: flutter test
+        working-directory: packages/localization
+
+      - name: dart test (pure-Dart packages)
+        run: |
+          for pkg in packages/*/; do
+            name="$(basename "$pkg")"
+            if [ -f "$pkg/pubspec.yaml" ] && grep -q "sdk: flutter" "$pkg/pubspec.yaml"; then
+              continue
+            fi
+            if [ -d "$pkg/test" ]; then
+              echo "== dart test: $name =="
+              (cd "$pkg" && dart test)
+            fi
+          done
+
+  build-web:
+    name: Build web (game_app)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+
+      - run: flutter pub get
+      - run: flutter build web --release
+        working-directory: apps/game_app
+
+  build-android:
+    name: Build Android debug APK (game_app)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - run: flutter pub get
+      - run: flutter build apk --debug
+        working-directory: apps/game_app
+
+  build-ios:
+    name: Build iOS simulator (game_app)
+    # Simulator builds need Xcode, which is only available on macOS runners.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+
+      - run: flutter pub get
+      - run: flutter build ios --simulator --no-codesign
+        working-directory: apps/game_app

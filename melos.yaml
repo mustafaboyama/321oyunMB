@@ -1,0 +1,34 @@
+name: football_quiz
+
+packages:
+  - apps/**
+  - packages/**
+
+command:
+  bootstrap:
+    usePubspecOverrides: true
+
+scripts:
+  format:
+    run: melos exec -- "dart format --output=none --set-exit-if-changed ."
+    description: Check formatting across every package.
+
+  format:fix:
+    run: melos exec -- "dart format ."
+    description: Apply formatting across every package.
+
+  analyze:
+    run: melos exec -- "flutter analyze ."
+    description: Static analysis across every package.
+
+  test:
+    run: melos exec --dir-exists=test -- "flutter test"
+    description: Run tests in every package that has a test/ directory.
+
+  test:coverage:
+    run: melos exec --dir-exists=test -- "flutter test --coverage"
+    description: Run tests with coverage in every package that has a test/ directory.
+
+  clean:
+    run: melos exec -- "flutter clean"
+    description: Clean build artifacts across every package.

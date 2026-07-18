@@ -1,0 +1,26 @@
+name: design_system
+description: >
+  Shared design tokens, themes, and reusable widgets for every screen in
+  every app in the workspace. No screen should hardcode a color, spacing
+  value, or duplicate one of these widgets.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_models:
+    path: ../shared_models
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

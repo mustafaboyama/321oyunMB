@@ -1,0 +1,25 @@
+name: game_engine
+description: >
+  Provider-independent game engine: question/scoring primitives, match
+  seed/state/result contracts, and the domain + mock-data logic for the
+  three initial playable game modes (Transfer Detective, One-Club Players,
+  Career Breakpoint), plus contract-only placeholders for the remaining
+  planned modes. Pure Dart, no Flutter dependency.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.0
+
+resolution: workspace
+
+dependencies:
+  equatable: ^2.0.5
+  football_data:
+    path: ../football_data
+  shared_models:
+    path: ../shared_models
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

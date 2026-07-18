@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: "3 2 1! Profile API (draft contract)"
+  version: 0.1.0
+  description: >
+    Draft shape for a future backend implementing profile_domain's
+    ProfileRepository interface. No backend selected yet — see
+    docs/unresolved-decisions.md. Not wired to anything today.
+paths:
+  /profile/{userId}:
+    get:
+      summary: Get a profile
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Profile found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        "404":
+          description: No profile for this user
+  /profile/{userId}/display-name:
+    patch:
+      summary: Update display name
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [displayName]
+              properties:
+                displayName: { type: string, minLength: 1, maxLength: 40 }
+      responses:
+        "200":
+          description: Updated
+  /profile/{userId}/favorite-team:
+    patch:
+      summary: Update or clear favorite team
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                favoriteTeamId:
+                  type: string
+                  nullable: true
+                  description: Internal football_data team id, or null to clear
+      responses:
+        "200":
+          description: Updated
+components:
+  schemas:
+    Profile:
+      type: object
+      description: Server-authoritative fields (stats, ratings) are read-only from the client.
+      properties:
+        playerId: { type: string, pattern: "^[0-9]{10}$" }
+        username: { type: string }
+        displayName: { type: string }
+        favoriteTeamId: { type: string, nullable: true }
+        countryCode: { type: string }
+        preferredLocale: { type: string }
+        totalMatches: { type: integer }
+        wins: { type: integer }
+        losses: { type: integer }
+        draws: { type: integer }
+        generalRating: { type: integer }
