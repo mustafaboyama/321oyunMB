@@ -1,0 +1,25 @@
+name: daily_game_domain
+description: >
+  "Günün Oyunu" (Daily Game) contracts: the deterministic Europe/Istanbul
+  rotation algorithm over the active game catalogue, and admin manual
+  overrides that take precedence over it. Pure Dart, no Flutter
+  dependency. Game catalogue content (titles, icons, routes) is not
+  stored here — the app supplies the ordered list of active game ids each
+  call; this package only resolves which one is "today's" and persists
+  manual overrides.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.0
+
+resolution: workspace
+
+dependencies:
+  equatable: ^2.0.5
+  shared_models:
+    path: ../shared_models
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

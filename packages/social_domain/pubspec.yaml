@@ -1,0 +1,22 @@
+name: social_domain
+description: >
+  Scaffolded-only domain models and repository contracts for friends,
+  invites, direct game invitations, blocking, and recent opponents (spec
+  §21). Reporting a user is exposed through `moderation_domain` rather
+  than duplicated here. Pure Dart, no Flutter dependency, no backend.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.0
+
+resolution: workspace
+
+dependencies:
+  equatable: ^2.0.5
+  shared_models:
+    path: ../shared_models
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

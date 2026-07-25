@@ -1,0 +1,20 @@
+name: analytics_domain
+description: >
+  Thin re-export of app_core's analytics types (AnalyticsEvent,
+  AnalyticsService, adapters). See README.md for why the implementation
+  lives in app_core rather than here.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.0
+
+resolution: workspace
+
+dependencies:
+  app_core:
+    path: ../app_core
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

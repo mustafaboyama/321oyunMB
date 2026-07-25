@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ucikibir.example.com/schemas/football_player.schema.json",
+  "title": "FootballPlayer",
+  "description": "Mirrors football_data's FootballPlayer entity. See docs/football-data.md for why source data is fictional until a licensed provider is selected.",
+  "type": "object",
+  "required": ["internalId", "fullName", "nationalityCountryCode", "position", "source"],
+  "properties": {
+    "internalId": { "type": "string" },
+    "fullName": { "type": "string" },
+    "nationalityCountryCode": { "type": "string", "minLength": 2, "maxLength": 2 },
+    "position": { "type": "string" },
+    "dateOfBirth": { "type": "string", "format": "date", "nullable": true },
+    "source": { "$ref": "source_metadata.schema.json" }
+  }
+}

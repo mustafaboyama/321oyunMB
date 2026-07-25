@@ -1,0 +1,10 @@
+[
+  { "internalId": "player-1", "fullName": "Kaan Yıldız", "nationalityCountryCode": "TR", "position": "Forward", "dateOfBirth": "1998-03-14" },
+  { "internalId": "player-2", "fullName": "Erik Johansson", "nationalityCountryCode": "SE", "position": "Midfielder", "dateOfBirth": "1996-07-22" },
+  { "internalId": "player-3", "fullName": "Diego Fernandez", "nationalityCountryCode": "AR", "position": "Defender", "dateOfBirth": "1994-11-02" },
+  { "internalId": "player-4", "fullName": "Marco Rossi", "nationalityCountryCode": "IT", "position": "Goalkeeper", "dateOfBirth": "1992-05-30" },
+  { "internalId": "player-5", "fullName": "James Whitfield", "nationalityCountryCode": "GB", "position": "Midfielder", "dateOfBirth": "1997-01-18" },
+  { "internalId": "player-6", "fullName": "Paulo Souza", "nationalityCountryCode": "BR", "position": "Forward", "dateOfBirth": "1995-09-09" },
+  { "internalId": "player-7", "fullName": "Amadou Diallo", "nationalityCountryCode": "NG", "position": "Defender", "dateOfBirth": "1993-04-25" },
+  { "internalId": "player-8", "fullName": "Louis Moreau", "nationalityCountryCode": "FR", "position": "Forward", "dateOfBirth": "1999-12-05" }
+]

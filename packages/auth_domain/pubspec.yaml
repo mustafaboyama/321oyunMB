@@ -1,0 +1,22 @@
+name: auth_domain
+description: >
+  Authentication domain contracts (session, registration, sign-in),
+  username validation, dev player-ID generation, and the mock
+  development-only AuthRepository implementation. Pure Dart, no Flutter
+  dependency, no real backend/OAuth SDK.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.0
+
+resolution: workspace
+
+dependencies:
+  equatable: ^2.0.5
+  shared_models:
+    path: ../shared_models
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

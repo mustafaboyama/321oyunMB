@@ -1,0 +1,14 @@
+export 'src/data/mock_auth_repository.dart';
+export 'src/domain/entities/auth_result.dart';
+export 'src/domain/entities/auth_session.dart';
+export 'src/domain/entities/auth_user.dart';
+export 'src/domain/entities/marketing_consent.dart';
+export 'src/domain/entities/registration_profile.dart';
+export 'src/domain/exceptions/auth_repository_exception.dart';
+export 'src/domain/repositories/auth_repository.dart';
+export 'src/domain/services/age_policy.dart';
+export 'src/domain/services/email_verification_reminder_policy.dart';
+export 'src/domain/services/player_id_generator.dart';
+export 'src/domain/services/username_change_policy.dart';
+export 'src/domain/services/username_filter.dart';
+export 'src/domain/services/username_validator.dart';

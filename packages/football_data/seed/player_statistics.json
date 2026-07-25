@@ -1,0 +1,10 @@
+[
+  { "playerId": "player-1", "appearances": 210, "goals": 88, "assists": 40 },
+  { "playerId": "player-2", "appearances": 260, "goals": 22, "assists": 65 },
+  { "playerId": "player-3", "appearances": 300, "goals": 8, "assists": 12 },
+  { "playerId": "player-4", "appearances": 340, "goals": 0, "assists": 1 },
+  { "playerId": "player-5", "appearances": 190, "goals": 15, "assists": 48 },
+  { "playerId": "player-6", "appearances": 240, "goals": 101, "assists": 55 },
+  { "playerId": "player-7", "appearances": 275, "goals": 5, "assists": 9 },
+  { "playerId": "player-8", "appearances": 150, "goals": 62, "assists": 30 }
+]

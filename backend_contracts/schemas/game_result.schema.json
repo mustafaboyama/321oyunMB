@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ucikibir.example.com/schemas/game_result.schema.json",
+  "title": "GameResult",
+  "description": "Mirrors game_engine's GameResult entity. A future server must independently validate or recompute this from submitted answers using the same ScoringStrategy classes — see docs/security.md. The client submission of this shape is a claim, not a fact, until validated.",
+  "type": "object",
+  "required": ["matchId", "gameId", "questionResults", "completedAt"],
+  "properties": {
+    "matchId": { "type": "string" },
+    "gameId": { "type": "string", "enum": ["transfer_detective", "one_club_players", "career_breakpoint"] },
+    "completedAt": { "type": "string", "format": "date-time" },
+    "questionResults": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["points", "maxPoints", "isCorrect"],
+        "properties": {
+          "points": { "type": "integer", "minimum": 0 },
+          "maxPoints": { "type": "integer", "minimum": 0 },
+          "isCorrect": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

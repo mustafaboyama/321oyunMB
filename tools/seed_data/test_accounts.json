@@ -1,0 +1,34 @@
+[
+  {
+    "username": "dev.superadmin",
+    "email": "dev.superadmin@mock.local",
+    "password": "dev-password-1",
+    "displayName": "Dev Super Admin",
+    "isTestAccount": true,
+    "note": "Use with apps/admin_app's mock login, role: superAdmin"
+  },
+  {
+    "username": "dev.moderator",
+    "email": "dev.moderator@mock.local",
+    "password": "dev-password-2",
+    "displayName": "Dev Moderator",
+    "isTestAccount": true,
+    "note": "Use with apps/admin_app's mock login, role: moderator"
+  },
+  {
+    "username": "dev.player.one",
+    "email": "dev.player.one@mock.local",
+    "password": "dev-password-3",
+    "displayName": "Dev Player One",
+    "isTestAccount": true,
+    "note": "Use with apps/game_app's registration form to exercise a normal authenticated session"
+  },
+  {
+    "username": "dev.player.two",
+    "email": "dev.player.two@mock.local",
+    "password": "dev-password-4",
+    "displayName": "Dev Player Two",
+    "isTestAccount": true,
+    "note": "Second player account, useful for manually exercising realtime_domain's two-player mock"
+  }
+]

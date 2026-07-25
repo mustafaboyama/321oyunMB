@@ -1,0 +1,8 @@
+[
+  { "internalId": "team-1", "name": "Riverside United", "shortName": "RIV", "countryCode": "ZZ" },
+  { "internalId": "team-2", "name": "Harbor City FC", "shortName": "HCFC", "countryCode": "ZZ" },
+  { "internalId": "team-3", "name": "Northgate Athletic", "shortName": "NGA", "countryCode": "ZZ" },
+  { "internalId": "team-4", "name": "Ironbridge Rovers", "shortName": "IBR", "countryCode": "ZZ" },
+  { "internalId": "team-5", "name": "Lakeside Wanderers", "shortName": "LKW", "countryCode": "ZZ" },
+  { "internalId": "team-6", "name": "Stonebridge Town", "shortName": "SBT", "countryCode": "ZZ" }
+]
